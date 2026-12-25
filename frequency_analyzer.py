@@ -70,6 +70,8 @@ def get_band_mask(frequencies, fft_shape, freq_low, freq_high, is_1d):
 
     if is_1d:
         # --- 1D Mask ---
+        # A real signal has each frequency twice, as +f and -f. Both must be kept, or it comes back at half its height.
+        frequencies = np.abs(frequencies)
         if freq_low is None and freq_high is None:
             mask[:] = True # Keep all frequencies if no bounds
         elif freq_low is None:
